@@ -1,0 +1,152 @@
+/* ==========================================================================
+   print.css - one-click "Export scorecard" (window.print() / Save as PDF)
+
+   Loaded with media="print", so none of this affects the screen.
+   Strategy: re-point the design tokens at a light palette, hide app chrome,
+   expand every review card, and keep blocks from splitting across pages.
+
+   Note for js/charts.js: Chart.js paints to <canvas> using colours read from
+   the tokens, so it must re-read them on the `beforeprint` event (and again on
+   `afterprint`) for the charts to be legible on white paper.
+   ========================================================================== */
+
+@page { margin: 14mm; }
+
+@media print {
+  /* ---- Light palette via tokens ---------------------------------------- */
+  :root {
+    color-scheme: light;
+
+    --bg-0: #ffffff;
+    --bg-1: #ffffff;
+    --bg-2: #ffffff;
+    --bg-ambient: none;
+
+    --text: #0f172a;
+    --text-muted: #475569;
+    --text-dim: #64748b;
+    --on-accent: #ffffff;
+
+    --accent: #0369a1;
+    --accent-2: #4f46e5;
+    --accent-soft: rgba(3, 105, 161, 0.1);
+    --accent-ring: rgba(3, 105, 161, 0.4);
+
+    --glass-bg: #ffffff;
+    --glass-bg-strong: #f8fafc;
+    --glass-bg-hover: #ffffff;
+    --glass-border: #e2e8f0;
+    --glass-border-strong: #cbd5e1;
+    --glass-shadow: none;
+
+    --success: #047857;
+    --warning: #b45309;
+    --danger: #b91c1c;
+    --success-soft: rgba(4, 120, 87, 0.1);
+    --warning-soft: rgba(180, 83, 9, 0.1);
+    --danger-soft: rgba(185, 28, 28, 0.1);
+
+    --chart-1: #0369a1;
+    --chart-2: #4f46e5;
+    --chart-3: #047857;
+    --chart-4: #b45309;
+    --chart-grid: rgba(15, 23, 42, 0.14);
+    --chart-axis: #475569;
+    --chart-fill: rgba(3, 105, 161, 0.15);
+    --zone-optimal: rgba(4, 120, 87, 0.3);
+  }
+
+  html { font-size: 13px; }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body { display: block; min-height: 0; background: #fff; color: var(--text); }
+  main { padding: 0; }
+  .container { max-width: none; padding-inline: 0; }
+  a { color: inherit; }
+
+  /* ---- Hide app chrome and every view except the results --------------- */
+  .site-header,
+  .site-footer,
+  .skip-link,
+  .toast-region,
+  .overlay,
+  .no-print,
+  .view:not(#view-results) { display: none !important; }
+
+  /* ---- Print-only report header --------------------------------------- */
+  .print-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--accent);
+    font-size: 0.95rem;
+  }
+  .print-header span { color: var(--text-muted); font-size: 0.85rem; }
+
+  .results-head { margin-bottom: 1rem; }
+
+  /* ---- Cards: flat, bordered, never split mid-card -------------------- */
+  .glass {
+    background: #fff;
+    border-color: var(--glass-border-strong);
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .card { padding: 0.9rem 1rem; }
+  .card,
+  .stat,
+  .review-block { break-inside: avoid; }
+
+  .text-gradient {
+    background: none;
+    -webkit-text-fill-color: currentColor;
+    color: var(--accent);
+  }
+
+  /* ---- Dashboard grid: two columns even though the page is narrow ------ */
+  .results-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0.75rem; }
+  .results-grid > :nth-child(1) { grid-column: span 5; }
+  .results-grid > :nth-child(2) { grid-column: span 7; }
+  .results-grid > :nth-child(n + 3) { grid-column: span 6; }
+
+  .breakdown { grid-template-columns: 1fr; }
+  .chart-box { height: 12rem; }
+  .chart-box--sm { height: 10rem; }
+  .chart-box--radar { height: 13rem; }
+  .score-ring { width: 9rem; }
+
+  /* Hard-coded translucent-white fills from the screen theme */
+  .score-ring__track,
+  .gauge__track { stroke: #e2e8f0; }
+  .meter__track,
+  .progress { background: #e2e8f0; }
+  .metric,
+  .stat { background: #f8fafc; }
+  .review-card__answer { background: #f8fafc; }
+
+  /* ---- Reviews: start on a fresh page, every card fully expanded ------- */
+  .reviews { margin-top: 0; break-before: page; }
+  .review-card { margin-bottom: 0.75rem; }
+  .review-card__toggle { padding: 0.6rem 0.9rem; }
+  .review-card__chevron { display: none; }
+  .review-card__question { display: block; -webkit-line-clamp: unset; overflow: visible; }
+
+  /* Beat the global [hidden] rule so collapsed bodies still print. */
+  .review-card__body[hidden] { display: grid !important; }
+  .review-card__body { padding: 0.75rem 0.9rem; gap: 0.75rem; }
+  /* ...but keep sections that are intentionally empty (e.g. STAR on technical questions) hidden. */
+  .review-card__star[hidden],
+  .meter[hidden] { display: none !important; }
+}

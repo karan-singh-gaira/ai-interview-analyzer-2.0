@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "behavioral": {
+    "easy": [
+      {"text": "Tell me about yourself and what led you to this field.", "topic": "Introduction", "expected_concepts": ["background", "motivation", "skills", "achievement", "goals"]},
+      {"text": "Why are you interested in this role, and what do you hope to learn?", "topic": "Motivation", "expected_concepts": ["motivation", "skills match", "growth", "goals", "research"]},
+      {"text": "Describe a project you are proud of and your specific contribution to it.", "topic": "Project ownership", "expected_concepts": ["project", "my role", "challenge", "result", "impact", "learned"]},
+      {"text": "What is your biggest strength, and how have you used it in practice?", "topic": "Self-awareness", "expected_concepts": ["strength", "example", "impact", "evidence", "team"]}
+    ],
+    "medium": [
+      {"text": "Tell me about a time you disagreed with a teammate. How did you handle it?", "topic": "Conflict resolution", "expected_concepts": ["disagreement", "listened", "perspective", "compromise", "outcome", "relationship"]},
+      {"text": "Describe a time you missed a deadline or nearly did. What did you do?", "topic": "Time management", "expected_concepts": ["deadline", "cause", "communication", "prioritization", "recovery", "lesson"]},
+      {"text": "Tell me about a time you had to learn something new very quickly.", "topic": "Adaptability", "expected_concepts": ["learning", "resources", "practice", "timeline", "applied", "result"]},
+      {"text": "Describe a time you received critical feedback. How did you respond?", "topic": "Receiving feedback", "expected_concepts": ["feedback", "reflection", "action", "improvement", "follow up", "result"]}
+    ],
+    "hard": [
+      {"text": "Tell me about a time you made a mistake that affected other people. What did you do?", "topic": "Accountability", "expected_concepts": ["ownership", "impact", "communication", "fix", "prevention", "lesson"]},
+      {"text": "Describe a situation where you had to lead without formal authority.", "topic": "Leadership", "expected_concepts": ["influence", "alignment", "delegation", "motivate", "communication", "trust"]},
+      {"text": "Tell me about a time you had to make a decision with incomplete information.", "topic": "Decision making", "expected_concepts": ["ambiguity", "assumptions", "risk", "data", "decision", "outcome"]},
+      {"text": "Describe a time you handled competing priorities from different stakeholders.", "topic": "Prioritization", "expected_concepts": ["prioritization", "trade-offs", "stakeholders", "communication", "negotiate", "outcome"]}
+    ]
+  },
+  "tracks": {
+    "software_developer": {
+      "easy": [
+        {"text": "What is the difference between a list and a tuple in Python, and when would you use each?", "topic": "Python fundamentals", "expected_concepts": ["mutable", "immutable", "hashable", "dictionary key", "performance", "fixed data"]},
+        {"text": "Explain what an API is and how a REST API differs from calling a function inside your own program.", "topic": "APIs", "expected_concepts": ["http", "endpoint", "request", "response", "json", "stateless", "client server"]},
+        {"text": "What is the difference between SQL and NoSQL databases? Give a use case for each.", "topic": "Databases", "expected_concepts": ["schema", "relational", "joins", "acid", "scalability", "document", "flexibility"]},
+        {"text": "How does Git help a team, and what is the difference between merge and rebase?", "topic": "Version control", "expected_concepts": ["branch", "commit history", "conflict", "merge commit", "linear history", "pull request"]}
+      ],
+      "medium": [
+        {"text": "How would you design authentication for a Flask API used by a web frontend?", "topic": "Authentication", "expected_concepts": ["jwt", "session", "password hashing", "bcrypt", "token expiry", "https", "refresh token", "rate limiting"]},
+        {"text": "What causes the N+1 query problem, and how would you fix it?", "topic": "Database performance", "expected_concepts": ["orm", "lazy loading", "join", "eager loading", "batching", "index", "query count"]},
+        {"text": "A single API endpoint is slow. How would you find out why and make it faster?", "topic": "Performance", "expected_concepts": ["profiling", "caching", "database index", "pagination", "query optimization", "async", "redis"]},
+        {"text": "Explain the difference between processes, threads and async I/O, and when you would choose each.", "topic": "Concurrency", "expected_concepts": ["gil", "cpu-bound", "i/o-bound", "event loop", "parallelism", "context switch"]}
+      ],
+      "hard": [
+        {"text": "Design a URL shortener that handles 100 million requests a day.", "topic": "System design", "expected_concepts": ["hashing", "base62", "database", "cache", "redis", "load balancer", "collision", "read-heavy", "replication", "ttl"]},
+        {"text": "How would you design a rate limiter for a public API running on multiple servers?", "topic": "System design", "expected_concepts": ["token bucket", "sliding window", "redis", "atomic", "distributed", "per user key", "429"]},
+        {"text": "How would you run a database schema migration with zero downtime on a live system?", "topic": "Reliability", "expected_concepts": ["backward compatible", "expand and contract", "dual write", "backfill", "feature flag", "rollback", "batches"]},
+        {"text": "A production service has intermittent latency spikes. Walk me through how you would diagnose it.", "topic": "Debugging production", "expected_concepts": ["metrics", "logs", "tracing", "p99", "saturation", "recent deploy", "database locks", "garbage collection", "reproduce"]}
+      ]
+    },
+    "ai_ml_engineer": {
+      "easy": [
+        {"text": "What is the difference between supervised and unsupervised learning? Give an example of each.", "topic": "ML fundamentals", "expected_concepts": ["labels", "classification", "regression", "clustering", "training data", "example"]},
+        {"text": "What is overfitting and how can you detect it?", "topic": "Model evaluation", "expected_concepts": ["training", "validation", "generalization", "gap", "regularization", "more data", "cross-validation"]},
+        {"text": "Explain precision, recall and F1 score, and when each matters.", "topic": "Metrics", "expected_concepts": ["true positive", "false positive", "false negative", "trade-off", "imbalanced", "harmonic mean"]},
+        {"text": "What are the train, validation and test sets each used for?", "topic": "Data splitting", "expected_concepts": ["tuning", "unbiased", "data leakage", "hyperparameters", "held-out", "generalization"]}
+      ],
+      "medium": [
+        {"text": "How would you handle a highly imbalanced classification dataset?", "topic": "Imbalanced data", "expected_concepts": ["resampling", "smote", "class weights", "precision recall", "stratified", "threshold", "pr curve"]},
+        {"text": "Explain the bias-variance tradeoff and how it guides your choice of model.", "topic": "Model selection", "expected_concepts": ["underfitting", "overfitting", "complexity", "regularization", "ensemble", "cross validation", "learning curves"]},
+        {"text": "How does gradient descent work, and what happens if the learning rate is too high or too low?", "topic": "Optimization", "expected_concepts": ["loss", "gradient", "step size", "diverge", "slow convergence", "momentum", "adam", "scheduler"]},
+        {"text": "What is TF-IDF, and how does it differ from word embeddings?", "topic": "NLP", "expected_concepts": ["term frequency", "inverse document frequency", "sparse", "dense", "semantic", "context", "cosine similarity"]}
+      ],
+      "hard": [
+        {"text": "How would you deploy and monitor a machine learning model in production?", "topic": "MLOps", "expected_concepts": ["serving", "api", "versioning", "latency", "data drift", "concept drift", "monitoring", "retraining", "rollback", "a/b test"]},
+        {"text": "Explain how the attention mechanism in a transformer works and why it replaced RNNs for many tasks.", "topic": "Deep learning", "expected_concepts": ["query key value", "self-attention", "parallelization", "long-range dependencies", "positional encoding", "softmax", "quadratic cost"]},
+        {"text": "Design a retrieval-augmented generation (RAG) system for a company's internal documents.", "topic": "LLM systems", "expected_concepts": ["chunking", "embeddings", "vector database", "retrieval", "reranking", "prompt", "hallucination", "evaluation", "citations"]},
+        {"text": "Your model's accuracy dropped after deployment. How do you investigate?", "topic": "Production debugging", "expected_concepts": ["data drift", "feature pipeline", "training serving skew", "label delay", "monitoring", "segment analysis", "retrain", "upstream change"]}
+      ]
+    },
+    "data_analyst": {
+      "easy": [
+        {"text": "What is the difference between a primary key and a foreign key?", "topic": "SQL basics", "expected_concepts": ["unique", "identifier", "relationship", "referential integrity", "table", "join"]},
+        {"text": "Explain the difference between mean, median and mode, and when the median is the better choice.", "topic": "Statistics", "expected_concepts": ["outliers", "skewed", "distribution", "robust", "central tendency", "income"]},
+        {"text": "What is the difference between an INNER JOIN and a LEFT JOIN?", "topic": "SQL joins", "expected_concepts": ["matching rows", "null", "all rows from left table", "unmatched", "example"]},
+        {"text": "How would you clean a messy dataset before analysis?", "topic": "Data cleaning", "expected_concepts": ["missing values", "duplicates", "outliers", "data types", "standardize", "validation", "documentation"]}
+      ],
+      "medium": [
+        {"text": "How would you find the second highest salary in each department using SQL?", "topic": "Advanced SQL", "expected_concepts": ["window function", "dense_rank", "partition by", "order by", "cte", "subquery", "ties"]},
+        {"text": "Explain the difference between correlation and causation, with an example.", "topic": "Statistics", "expected_concepts": ["confounding variable", "experiment", "randomized", "spurious", "correlation coefficient", "observational"]},
+        {"text": "How would you design an A/B test and decide whether the result is significant?", "topic": "Experimentation", "expected_concepts": ["hypothesis", "sample size", "randomization", "p-value", "confidence interval", "metric", "duration", "power"]},
+        {"text": "A key dashboard metric suddenly dropped 20%. How do you investigate?", "topic": "Metric investigation", "expected_concepts": ["data pipeline", "definition change", "segment", "time period", "tracking bug", "seasonality", "validate", "stakeholders"]}
+      ],
+      "hard": [
+        {"text": "How would you build a customer churn analysis from start to finish?", "topic": "Analytics project", "expected_concepts": ["definition of churn", "features", "cohort", "retention curve", "logistic regression", "segmentation", "actionable", "validation"]},
+        {"text": "Explain Simpson's paradox and how you would avoid being misled by it.", "topic": "Statistics", "expected_concepts": ["aggregated", "segmented", "confounder", "weighting", "stratify", "subgroup", "example"]},
+        {"text": "How would you report a trend for a metric that has strong seasonality?", "topic": "Time series", "expected_concepts": ["year over year", "moving average", "decomposition", "baseline", "seasonal adjustment", "comparison period"]},
+        {"text": "Design a data model and a set of core metrics for an e-commerce business.", "topic": "Data modeling", "expected_concepts": ["fact table", "dimension table", "star schema", "orders", "customers", "conversion rate", "average order value", "retention", "grain"]}
+      ]
+    }
+  }
+}
